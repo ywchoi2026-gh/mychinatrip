@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>终极避坑与完美体验指南 | 呼伦贝尔7日慢旅行</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --dark: #2C3E50;
+            --light: #F7F9FC;
+            --warning: #FF9F43;
+            --success: #26DE81;
+            --danger: #FD79A8;
+            --info: #74B9FF;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+            --shadow: 0 8px 30px rgba(0,0,0,0.12);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero-guide {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            padding: 4rem 2rem;
+        }
+
+        .hero-guide::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            animation: float 15s ease-in-out infinite;
+        }
+
+        .hero-guide::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 50%;
+            animation: float 20s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        .hero-content-guide {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-badge-guide {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-subtitle-guide {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Navigation */
+        .nav-guide {
+            position: sticky;
+            top: 0;
+            background: white;
+            box-shadow: var(--shadow-sm);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container-guide {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo-guide {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links-guide {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links-guide a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-links-guide a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+
+        .nav-links-guide a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links-guide a:hover {
+            color: var(--primary);
+        }
+
+        /* Section Styles */
+        .section-guide {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title-guide {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title-guide::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-3);
+            border-radius: 2px;
+        }
+
+        .section-desc {
+            color: #666;
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Module Cards */
+        .module-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-2);
+        }
+
+        .module-card.warning::before {
+            background: linear-gradient(135deg, #FF9F43 0%, #FF6B6B 100%);
+        }
+
+        .module-card.success::before {
+            background: linear-gradient(135deg, #26DE81 0%, #20BF6B 100%);
+        }
+
+        .module-card.info::before {
+            background: linear-gradient(135deg, #74B9FF 0%, #0984E3 100%);
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .module-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-3);
+            color: white;
+        }
+
+        .module-card.warning .module-icon {
+            background: linear-gradient(135deg, #FF9F43 0%, #FF6B6B 100%);
+        }
+
+        .module-card.success .module-icon {
+            background: linear-gradient(135deg, #26DE81 0%, #20BF6B 100%);
+        }
+
+        .module-card.info .module-icon {
+            background: linear-gradient(135deg, #74B9FF 0%, #0984E3 100%);
+        }
+
+        .module-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .module-content {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .module-content ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .module-content li {
+            padding: 0.6rem 0;
+            padding-left: 1.8rem;
+            position: relative;
+        }
+
+        .module-content li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .module-content li.warning-item::before {
+            content: '⚠';
+            color: var(--warning);
+        }
+
+        .module-content li.danger-item::before {
+            content: '✕';
+            color: var(--danger);
+        }
+
+        /* Alert Boxes */
+        .alert-box {
+            background: #FFF3CD;
+            border-left: 5px solid #FFC107;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .alert-box.danger {
+            background: #F8D7DA;
+            border-left-color: var(--danger);
+        }
+
+        .alert-box.success {
+            background: #D4EDDA;
+            border-left-color: var(--success);
+        }
+
+        .alert-box.info {
+            background: #D1ECF1;
+            border-left-color: var(--info);
+        }
+
+        .alert-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .alert-content h4 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .alert-content p {
+            color: #666;
+            margin: 0;
+        }
+
+        /* Checklist */
+        .checklist-container {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+        }
+
+        .checklist-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            background: var(--light);
+            border-radius: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .checklist-item:hover {
+            background: #e8f4f8;
+            transform: translateX(5px);
+        }
+
+        .checklist-item.completed {
+            background: #D4EDDA;
+            opacity: 0.8;
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 3px solid #ddd;
+            border-radius: 6px;
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .checklist-item.completed .checkbox {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .checkbox i {
+            color: white;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .checklist-item.completed .checkbox i {
+            display: block;
+        }
+
+        .checklist-text {
+            flex: 1;
+        }
+
+        .checklist-text strong {
+            display: block;
+            margin-bottom: 0.3rem;
+            color: var(--dark);
+        }
+
+        .checklist-text span {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Day Cards */
+        .day-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .day-card-guide {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s;
+        }
+
+        .day-card-guide:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .day-header-guide {
+            background: var(--gradient-3);
+            color: white;
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .day-number-guide {
+            width: 50px;
+            height: 50px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .day-title-guide {
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .day-route-guide {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .day-content-guide {
+            padding: 1.5rem;
+        }
+
+        .day-tip {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            padding: 1rem;
+            background: #FFF3CD;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .day-tip i {
+            color: var(--warning);
+            margin-top: 0.2rem;
+        }
+
+        .day-tip.danger {
+            background: #F8D7DA;
+        }
+
+        .day-tip.danger i {
+            color: var(--danger);
+        }
+
+        .day-tip.success {
+            background: #D4EDDA;
+        }
+
+        .day-tip.success i {
+            color: var(--success);
+        }
+
+        /* Bonus Section */
+        .bonus-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 30px;
+            padding: 4rem 3rem;
+            color: white;
+            margin: 4rem auto;
+            max-width: 1200px;
+        }
+
+        .bonus-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .bonus-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .bonus-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-5px);
+        }
+
+        .bonus-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .bonus-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .bonus-card p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer-guide {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-guide p {
+            opacity: 0.9;
+            margin: 0.5rem 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle-guide {
+                font-size: 1rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .nav-links-guide {
+                display: none;
+            }
+
+            .module-grid,
+            .day-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-guide {
+                padding: 2rem 1rem;
+            }
+
+            .module-card,
+            .checklist-container {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .hero-guide,
+            .nav-guide,
+            .footer-guide {
+                display: none;
+            }
+
+            .section-guide {
+                padding: 1rem;
+                max-width: 100%;
+            }
+
+            .module-card,
+            .checklist-container {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+
+        /* Scroll Animation */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-guide">
+        <div class="hero-content-guide">
+            <div class="hero-badge-guide">
+                <i class="fas fa-shield-alt"></i>
+                数百次实地带团经验总结
+            </div>
+            <h1 class="hero-title">终极避坑与完美体验指南</h1>
+            <p class="hero-subtitle-guide">让这趟总价值3.5万的呼伦贝尔之旅，避开99%的雷区，成为您朋友圈最完美的草原慢旅行</p>
+            
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">5</span>
+                    <span class="stat-label">核心模块</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">避坑要点</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">实战经验</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="nav-guide">
+        <div class="nav-container-guide">
+            <div class="nav-logo-guide">
+                <i class="fas fa-exclamation-triangle"></i>
+                避坑指南
+            </div>
+            <ul class="nav-links-guide">
+                <li><a href="#module1">出发前准备</a></li>
+                <li><a href="#module2">行李打包</a></li>
+                <li><a href="#module3">行程避坑</a></li>
+                <li><a href="#module4">应急处理</a></li>
+                <li><a href="#module5">加分项</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Module 1: 出发前必须跟进 -->
+    <section id="module1" class="section-guide fade-in-section">
+        <div class="section-header">
+            <h2 class="section-title-guide">模块一：出发前必须跟进的隐藏细节</h2>
+            <p class="section-desc">防坑防扯皮，请立刻微信/电话联系定制师确认以下事项</p>
+        </div>
+
+        <div class="module-grid">
+            <div class="module-card warning">
+                <div class="module-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <h3 class="module-title">致命盲区：5座车的行李空间极限</h3>
+                <div class="module-content">
+                    <div class="alert-box danger">
+                        <span class="alert-icon"><i class="fas fa-exclamation-circle"></i></span>
+                        <div class="alert-content">
+                            <h4>坑点警告</h4>
+                            <p>5座轿车或SUV坐满4个成年人后，后备箱绝对放不下4个24寸硬壳行李箱！</p>
+                        </div>
+                    </div>
+                    <p><strong>跟进行动：</strong></p>
+                    <ul>
+                        <li>询问能否免费升级为7座商务车（如GL8）</li>
+                        <li>或确认行李搭配方案（2个24寸+2个20寸+软包）</li>
+                        <li>准备可挤压变形的软体旅行袋</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="module-card info">
+                <div class="module-icon">
+                    <i class="fas fa-campground"></i>
+                </div>
+                <h3 class="module-title">D4蒙古大营的真实条件确认</h3>
+                <div class="module-content">
+                    <p>草原蒙古包存在以下特点：</p>
+                    <ul>
+                        <li>隔音极差</li>
+                        <li>可能有虫子</li>
+                        <li>热水可能限时供应</li>
+                    </ul>
+                    <div class="alert-box info">
+                        <span class="alert-icon"><i class="fas fa-info-circle"></i></span>
+                        <div class="alert-content">
+                            <h4>必须确认</h4>
+                            <p>是否有独立卫浴？热水24小时还是限时？是否有空调或电热毯？（草原6月夜晚可能只有10度）</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-card success">
+                <div class="module-icon">
+                    <i class="fas fa-ticket-alt"></i>
+                </div>
+                <h3 class="module-title">自费与特权项目的提前锁定</h3>
+                <div class="module-content">
+                    <p><strong>必须提前预订：</strong></p>
+                    <ul>
+                        <li class="warning-item">D5满洲里套娃广场大马戏 - 提前买票选好座位</li>
+                        <li class="warning-item">D6《马之舞》表演 - 让司机提前占前排中间好位置</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="module-title">保险的高风险运动覆盖</h3>
+                <div class="module-content">
+                    <div class="alert-box danger">
+                        <span class="alert-icon"><i class="fas fa-exclamation-triangle"></i></span>
+                        <div class="alert-content">
+                            <h4>重要提醒</h4>
+                            <p>基础14元旅行险通常不包含ATV越野、骑马、滑草等高风险运动的意外医疗！</p>
+                        </div>
+                    </div>
+                    <p>建议自行购买专业户外险，确保包含高风险运动保障。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Module 2: 行李打包 -->
+    <section id="module2" class="section-guide fade-in-section">
+        <div class="section-header">
+            <h2 class="section-title-guide">模块二：行李打包的老手铁律</h2>
+            <p class="section-desc">除了常规清单，请务必遵守以下草原打包铁律</p>
+        </div>
+
+        <div class="module-grid">
+            <div class="module-card">
+                <div class="module-icon">
+                    <i class="fas fa-suitcase-rolling"></i>
+                </div>
+                <h3 class="module-title">行李箱配置建议</h3>
+                <div class="module-content">
+                    <p><strong>完美方案：</strong></p>
+                    <ul>
+                        <li>2个24寸硬壳箱</li>
+                        <li>2个大容量软体旅行袋（可挤压变形）</li>
+                        <li>每人1个双肩包</li>
+                    </ul>
+                    <div class="alert-box success">
+                        <span class="alert-icon"><i class="fas fa-check-circle"></i></span>
+                        <div class="alert-content">
+                            <h4>优势</h4>
+                            <p>软包可以塞在车座底下或后备箱缝隙，完美解决5座车空间问题</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-card warning">
+                <div class="module-icon">
+                    <i class="fas fa-ban"></i>
+                </div>
+                <h3 class="module-title">绝对不要带的物品</h3>
+                <div class="module-content">
+                    <ul>
+                        <li class="danger-item"><strong>高跟鞋/硬底皮鞋</strong> - 骑马踩不住马镫，湿地泥泞会拔不出鞋</li>
+                        <li class="danger-item"><strong>纯白/昂贵的真丝衣物</strong> - ATV越野、滑草、骑马会扬起大量泥沙，白衣服直接报废</li>
+                        <li class="danger-item"><strong>无人机</strong> - 边境线严禁黑飞！被边防武警查获会没收设备甚至带走调查</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="module-card success">
+                <div class="module-icon">
+                    <i class="fas fa-first-aid"></i>
+                </div>
+                <h3 class="module-title">必备救命小物</h3>
+                <div class="module-content">
+                    <ul>
+                        <li><strong>生理盐水喷鼻剂 / 红霉素软膏</strong> - 6月草原极度干燥，南方人极易半夜流鼻血</li>
+                        <li><strong>一次性床单/睡袋隔脏</strong> - 对D2撮罗子营地和D4蒙古包卫生有顾虑时使用</li>
+                        <li><strong>湿厕纸、口罩、免洗洗手液</strong> - 应对沿途旱厕环境</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Module 3: 行程实战避坑 -->
+    <section id="module3" class="section-guide fade-in-section">
+        <div class="section-header">
+            <h2 class="section-title-guide">模块三：行程实战避坑指南</h2>
+            <p class="section-desc">按天拆解，精准避坑</p>
+        </div>
+
+        <div class="day-grid">
+            <!-- Day 4 -->
+            <div class="day-card-guide">
+                <div class="day-header-guide">
+                    <div class="day-number-guide">D4</div>
+                    <div>
+                        <div class="day-title-guide">骑马与访牧户</div>
+                        <div class="day-route-guide">安全与礼仪</div>
+                    </div>
+                </div>
+                <div class="day-content-guide">
+                    <div class="day-tip danger">
+                        <i class="fas fa-times-circle"></i>
+                        <div>
+                            <strong>穿搭避坑</strong><br>
+                            绝对不要穿短裤或裙子骑马！马鞍会把大腿内侧磨破皮，非常痛苦。必须穿长裤（最好是宽松的运动裤或冲锋裤）。
+                        </div>
+                    </div>
+                    <div class="day-tip warning">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div>
+                            <strong>财物避坑</strong><br>
+                            骑马时不要拿手机拍照！马背颠簸，手机飞出去摔坏是小事，砸到人或马受惊是大事。
+                        </div>
+                    </div>
+                    <div class="day-tip">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <strong>防坑提醒</strong><br>
+                            访牧户时，牧民可能会推荐买特产/奶制品，不想买就微笑坚决拒绝，不要随便接过来尝。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 4 边防线 -->
+            <div class="day-card-guide">
+                <div class="day-header-guide" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="day-number-guide">D4</div>
+                    <div>
+                        <div class="day-title-guide">边防公路</div>
+                        <div class="day-route-guide">无信号与边境红线</div>
+                    </div>
+                </div>
+                <div class="day-content-guide">
+                    <div class="day-tip warning">
+                        <i class="fas fa-signal"></i>
+                        <div>
+                            <strong>数字避坑</strong><br>
+                            这条路（卡线）有几十公里完全无手机信号。出发前务必下载好离线地图和离线音乐/播客。
+                        </div>
+                    </div>
+                    <div class="day-tip danger">
+                        <i class="fas fa-border-all"></i>
+                        <div>
+                            <strong>边境红线</strong><br>
+                            沿着额尔古纳河开，对岸就是俄罗斯。绝对不要对着对岸喊话、不要扔东西过去、不要用长焦镜头偷拍俄罗斯哨所。
+                        </div>
+                    </div>
+                    <div class="day-tip">
+                        <i class="fas fa-car"></i>
+                        <div>
+                            <strong>停车避坑</strong><br>
+                            严禁把车停在马路中间拍照，也绝对不要开车压坏牧民的铁丝网进入草场！破坏草场罚款极重（按平米算）。
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 饮食 -->
+            <div class="day-card-guide" style="grid-column: 1 / -1;">
+                <div class="day-header-guide" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="day-number-guide"><i class="fas fa-utensils"></i></div>
+                    <div>
+                        <div class="day-title-guide">饮食与肠胃</div>
+                        <div class="day-route-guide">南方人最大挑战</div>
+                    </div>
+                </div>
+                <div class="day-content-guide">
+                    <div class="day-tip danger">
+                        <i class="fas fa-skull-crossbones"></i>
+                        <div>
+                            <strong>致命组合</strong><br>
+                            吃完羊肉，绝对不要立刻喝冷水、吃西瓜或喝冰啤酒！冷热交替+油脂凝结，100%会急性肠胃炎。正确做法是喝常温的矿泉水或热奶茶。
+                        </div>
+                    </div>
+                    <div class="day-tip warning">
+                        <i class="fas fa-tint"></i>
+                        <div>
+                            <strong>水质问题</strong><br>
+                            当地自来水盐碱含量高，不要直接烧开喝（会拉肚子），全程买瓶装矿泉水喝。
+                        </div>
+                    </div>
+                    <div class="day-tip success">
+                        <i class="fas fa-lightbulb"></i>
+                        <div>
+                            <strong>点菜技巧</strong><br>
+                            如果连续吃了两天牛羊肉受不了，请司机师傅带去东北菜馆或汉餐馆点个地三鲜、炒青菜，肠胃会感谢你。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Module 4: 应急处理 -->
+    <section id="module4" class="section-guide fade-in-section">
+        <div class="section-header">
+            <h2 class="section-title-guide">模块四：应急与突发状况处理</h2>
+            <p class="section-desc">有备无患，从容应对</p>
+        </div>
+
+        <div class="module-grid">
+            <div class="module-card warning">
+                <div class="module-icon">
+                    <i class="fas fa-restroom"></i>
+                </div>
+                <h3 class="module-title">遇到旱厕崩溃怎么办？</h3>
+                <div class="module-content">
+                    <p>草原沿途加油站和景区公厕多為旱厕（没有冲水，气味大，没纸）。</p>
+                    <div class="alert-box info">
+                        <span class="alert-icon"><i class="fas fa-lightbulb"></i></span>
+                        <div class="alert-content">
+                            <h4>对策</h4>
+                            <p>把湿厕纸、口罩（进旱厕戴上防臭）、免洗洗手液放在随身双肩包的最外层，随时能摸到。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-card info">
+                <div class="module-icon">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <h3 class="module-title">D4篝火晚会取消？</h3>
+                <div class="module-content">
+                    <p>草原天气多变，如果因为防火期或暴雨取消篝火晚会：</p>
+                    <div class="alert-box success">
+                        <span class="alert-icon"><i class="fas fa-smile"></i></span>
+                        <div class="alert-content">
+                            <h4>心态管理</h4>
+                            <p>请不要生气或投诉。行程单已写明这是赠送项目，安全第一。可以在蒙古包里和同伴玩桌游、喝酒聊天，也是一种体验。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="module-card">
+                <div class="module-icon">
+                    <i class="fas fa-bug"></i>
+                </div>
+                <h3 class="module-title">被蚊虫叮咬起大包？</h3>
+                <div class="module-content">
+                    <p>草原的草爬子（蜱虫）和毒蚊子很厉害。</p>
+                    <div class="alert-box danger">
+                        <span class="alert-icon"><i class="fas fa-ban"></i></span>
+                        <div class="alert-content">
+                            <h4>千万不要</h4>
+                            <p>被叮后千万不要用手硬拔（尤其是蜱虫，头断在皮肤里会感染）！</p>
+                        </div>
+                    </div>
+                    <p><strong>正确做法：</strong>用烟头烫或用油涂，或立刻去卫生院。日常喷满驱蚊液，去湿地尽量把裤腿扎进袜子里。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Module 5: 完美体验加分项 -->
+    <section id="module5" class="bonus-section fade-in-section">
+        <h2 class="bonus-title"><i class="fas fa-star"></i> 模块五：完美体验的加分项</h2>
+        
+        <div class="bonus-grid">
+            <div class="bonus-card">
+                <div class="bonus-icon"><i class="fas fa-user-friends"></i></div>
+                <h3>跟司机师傅处好关系</h3>
+                <p>包车游的灵魂是司机。师傅不仅开车，还是半个导游和避坑指南。</p>
+                <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+                    <li>出发前买点口香糖、薄荷糖</li>
+                    <li>中午吃饭时主动帮师傅加个硬菜</li>
+                    <li>师傅帮忙搬行李时说声谢谢</li>
+                </ul>
+                <p style="margin-top: 1rem;"><strong>回报：</strong>师傅开心了，会带你们去不坑人的本地人餐厅，还会帮你们拍出绝美的公路大片，甚至免费带你们去一些小众秘境。</p>
+            </div>
+
+            <div class="bonus-card">
+                <div class="bonus-icon"><i class="fas fa-box-open"></i></div>
+                <h3>准备一个车上百宝箱</h3>
+                <p>放在车座底下的纸箱里装：</p>
+                <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+                    <li>矿泉水（整箱）</li>
+                    <li>抽纸、湿巾、垃圾袋</li>
+                    <li>晕车药、充电线</li>
+                    <li>几包辣条/瓜子</li>
+                </ul>
+                <p style="margin-top: 1rem;">长途车程（每天3-4小时）有这些，幸福感会翻倍。</p>
+            </div>
+
+            <div class="bonus-card">
+                <div class="bonus-icon"><i class="fas fa-camera"></i></div>
+                <h3>拍照穿搭公式</h3>
+                <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+                    <li><strong>草原/湿地：</strong>白色/黄色长裙 + 红色披肩（风一吹极美）</li>
+                    <li><strong>森林/小火车：</strong>日系复古风、牛仔元素、大地色冲锋衣</li>
+                    <li><strong>满洲里/套娃：</strong>浓烈色彩、俄式风情、夸张墨镜</li>
+                    <li><strong>边防公路：</strong>酷飒风、黑色/卡其色工装裤、靴子</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Checklist -->
+    <section class="section-guide fade-in-section">
+        <div class="checklist-container">
+            <h2 class="checklist-title">
+                <i class="fas fa-clipboard-check" style="color: var(--success);"></i>
+                出发前最后一击（Checklist）
+            </h2>
+            
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"><i class="fas fa-check"></i></div>
+                <div class="checklist-text">
+                    <strong>已联系定制师确认5座车行李空间解决方案</strong>
+                    <span>避免到了现场发现行李装不下的尴尬</span>
+                </div>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"><i class="fas fa-check"></i></div>
+                <div class="checklist-text">
+                    <strong>已确认D4蒙古包的独立卫浴与热水情况</strong>
+                    <span>做好心理准备和物品准备</span>
+                </div>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"><i class="fas fa-check"></i></div>
+                <div class="checklist-text">
+                    <strong>已下载离线地图（呼伦贝尔全域）与离线娱乐内容</strong>
+                    <span>边防公路无信号时的救命稻草</span>
+                </div>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"><i class="fas fa-check"></i></div>
+                <div class="checklist-text">
+                    <strong>已准备湿厕纸、口罩、生理盐水喷鼻剂、肠胃药</strong>
+                    <span>应对草原特殊环境的必备品</span>
+                </div>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"><i class="fas fa-check"></i></div>
+                <div class="checklist-text">
+                    <strong>已准备少量现金（几百块零钱，备用）</strong>
+                    <span>边境/牧区可能无法扫码支付</span>
+                </div>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"><i class="fas fa-check"></i></div>
+                <div class="checklist-text">
+                    <strong>已购买包含高风险运动（骑马/ATV）的专业旅游险</strong>
+                    <span>基础保险通常不包含这些项目</span>
+                </div>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"><i class="fas fa-check"></i></div>
+                <div class="checklist-text">
+                    <strong>已提前预订D5大马戏和D6马之舞的好位置</strong>
+                    <span>让司机师傅帮忙提前占座</span>
+                </div>
+            </div>
+
+            <div class="checklist-item" onclick="toggleCheck(this)">
+                <div class="checkbox"><i class="fas fa-check"></i></div>
+                <div class="checklist-text">
+                    <strong>已准备2个软体旅行袋配合2个硬壳箱</strong>
+                    <span>完美解决5座车行李空间问题</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-guide">
+        <p><i class="fas fa-heart" style="color: var(--danger);"></i> 祝您呼伦贝尔之旅完美顺利</p>
+        <p>追云牧羊，心随草绿，满载星光而归！</p>
+        <p style="margin-top: 2rem; opacity: 0.7; font-size: 0.9rem;">
+            © 2026 呼伦贝尔草原鸿雁旅行社 | 本指南仅供参考，具体以实际情况为准
+        </p>
+    </footer>
+
+    <script>
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in-section').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Checklist Toggle
+        function toggleCheck(element) {
+            element.classList.toggle('completed');
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero-guide');
+            const speed = scrolled * 0.5;
+            parallax.style.transform = `translateY(${speed}px)`;
+        });
+    </script>
+</body>
+</html>
