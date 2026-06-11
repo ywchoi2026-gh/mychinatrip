@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>追云牧羊·呼伦7日慢旅行 | 携程贵宾定制</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2E8B57;
+            --secondary-color: #F4A460;
+            --accent-color: #87CEEB;
+            --text-dark: #2C3E50;
+            --text-light: #7F8C8D;
+            --bg-light: #F8F9FA;
+            --white: #FFFFFF;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --shadow: 0 10px 40px rgba(0,0,0,0.1);
+            --shadow-hover: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: var(--bg-light);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(46,139,87,0.9) 0%, rgba(135,206,235,0.9) 100%), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%2387CEEB" width="1200" height="600"/><path fill="%232E8B57" d="M0 400c200-50 400-100 600-80s400 80 600 60v220H0z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.3)"/></svg>');
+            background-size: 50px 50px;
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(50px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 2rem;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-info {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .hero-info-item {
+            text-align: center;
+        }
+
+        .hero-info-item i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .hero-info-item span {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .price-tag {
+            background: var(--white);
+            color: var(--primary-color);
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            font-size: 2rem;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 2rem;
+            box-shadow: var(--shadow);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Navigation */
+        .nav-sticky {
+            position: sticky;
+            top: 0;
+            background: var(--white);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-links a.guide-link {
+            color: #f5576c;
+            font-weight: 700;
+            background: rgba(245, 87, 108, 0.1);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+        }
+        
+        .nav-links a.guide-link::after {
+            display: none;
+        }
+
+        .nav-links a.guide-link:hover {
+            background: rgba(245, 87, 108, 0.2);
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--gradient-3);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            font-size: 1.1rem;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .about-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .about-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .about-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .about-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Itinerary Section */
+        .itinerary {
+            background: var(--white);
+        }
+
+        .day-card {
+            background: var(--bg-light);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+
+        .day-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient-3);
+        }
+
+        .day-card:hover {
+            transform: translateX(10px);
+        }
+
+        .day-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .day-number {
+            background: var(--gradient-3);
+            color: var(--white);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .day-title {
+            flex: 1;
+        }
+
+        .day-title h3 {
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            margin-bottom: 0.3rem;
+        }
+
+        .day-route {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .day-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .day-section {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        .day-section h4 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .day-section h4 i {
+            font-size: 1.2rem;
+        }
+
+        .day-section ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .day-section li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .day-section li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        /* Flight & Hotel Cards */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .info-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-2);
+        }
+
+        .info-card.flight::before {
+            background: var(--gradient-3);
+        }
+
+        .info-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card h3 i {
+            color: var(--primary-color);
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .info-value {
+            color: var(--text-dark);
+            font-weight: 600;
+        }
+
+        /* Price Section */
+        .price-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: var(--white);
+            border-radius: 30px;
+            padding: 4rem 2rem;
+            margin: 4rem auto;
+            max-width: 1200px;
+        }
+
+        .price-section .section-title {
+            color: var(--white);
+        }
+
+        .price-section .section-title::after {
+            background: var(--white);
+        }
+
+        .price-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .price-item {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .price-item i {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .price-item .amount {
+            font-size: 2rem;
+            font-weight: 700;
+            margin: 0.5rem 0;
+        }
+
+        .price-item .label {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .total-price {
+            background: var(--white);
+            color: var(--text-dark);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 3rem;
+            box-shadow: var(--shadow);
+        }
+
+        .total-price .label {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .total-price .amount {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        /* CTA Banner for Guide */
+        .guide-cta-banner {
+            text-align: center;
+            margin: 4rem auto;
+            padding: 3.5rem 2rem;
+            background: var(--gradient-2);
+            border-radius: 25px;
+            color: var(--white);
+            max-width: 1200px;
+            box-shadow: var(--shadow-hover);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .guide-cta-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+        }
+
+        .guide-cta-banner h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .guide-cta-banner p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .guide-cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: var(--white);
+            color: #f5576c;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .guide-cta-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+
+        /* Tips Section */
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .tip-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .tip-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tip-card ul {
+            list-style: none;
+        }
+
+        .tip-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-dark);
+        }
+
+        .tip-card li::before {
+            content: '•';
+            color: var(--secondary-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .footer-info {
+            margin: 2rem 0;
+            opacity: 0.9;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            margin-top: 2rem;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .hero-info {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .nav-links {
+                display: none; /* 手機版可改為漢堡選單，此處簡化隱藏 */
+            }
+
+            .section {
+                padding: 3rem 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .day-card {
+                padding: 1.5rem;
+            }
+
+            .day-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .guide-cta-banner {
+                padding: 2.5rem 1.5rem;
+            }
+            
+            .guide-cta-banner h2 {
+                font-size: 1.6rem;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s, transform 0.8s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <i class="fas fa-crown"></i> 携程贵宾定制旅行
+            </div>
+            <h1>追云牧羊·呼伦7日慢旅行</h1>
+            <p class="hero-subtitle">一路向北 · 探索呼伦贝尔大草原的无限魅力</p>
+            
+            <div class="hero-info">
+                <div class="hero-info-item">
+                    <i class="far fa-calendar-alt"></i>
+                    <span>2026年6月20-26日</span>
+                </div>
+                <div class="hero-info-item">
+                    <i class="fas fa-users"></i>
+                    <span>4人精品小团</span>
+                </div>
+                <div class="hero-info-item">
+                    <i class="fas fa-plane"></i>
+                    <span>深圳往返海拉尔</span>
+                </div>
+            </div>
+
+            <div class="price-tag">
+                ¥35,100 <small style="font-size: 1rem; font-weight: 400;">总价</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- Navigation -->
+    <nav class="nav-sticky">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-map-marked-alt"></i> 草原鸿雁旅行
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">关于我们</a></li>
+                <li><a href="#itinerary">行程安排</a></li>
+                <li><a href="#flights">机票酒店</a></li>
+                <li><a href="#price">费用明细</a></li>
+                <li><a href="#tips">出行提示</a></li>
+                <!-- 新增：避坑指南連結 -->
+                <li><a href="guide.html" target="_blank" class="guide-link"><i class="fas fa-shield-alt"></i> 避坑指南</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <h2 class="section-title">为什么选择我们</h2>
+        <p class="section-subtitle">16年行业沉淀 · 数万客人见证品质</p>
+        
+        <div class="about-grid">
+            <div class="about-card">
+                <i class="fas fa-award"></i>
+                <h3>品牌实力</h3>
+                <p>携程定制平台认证服务商，荣誉展示，品质保证</p>
+            </div>
+            <div class="about-card">
+                <i class="fas fa-route"></i>
+                <h3>深度行程</h3>
+                <p>37项精心研发，157个特色体验，不走马观花</p>
+            </div>
+            <div class="about-card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>服务承诺</h3>
+                <p>行程可定位，24小时管家服务，安心出行</p>
+            </div>
+            <div class="about-card">
+                <i class="fas fa-heart"></i>
+                <h3>客户回馈</h3>
+                <p>数万好评见证，真实客户体验，口碑相传</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Itinerary Section -->
+    <section id="itinerary" class="section itinerary">
+        <h2 class="section-title">7日行程安排</h2>
+        <p class="section-subtitle">深度体验呼伦贝尔草原、森林、湿地、边境风情</p>
+
+        <!-- Day 1 -->
+        <div class="day-card fade-in">
+            <div class="day-header">
+                <div class="day-number">D1</div>
+                <div class="day-title">
+                    <h3>抵达海拉尔 - 市区自由活动</h3>
+                    <div class="day-route">出发地 ✈️ 海拉尔 | 赠送24小时免费接机</div>
+                </div>
+            </div>
+            <div class="day-content">
+                <div class="day-section">
+                    <h4><i class="fas fa-plane-arrival"></i> 航班信息</h4>
+                    <ul>
+                        <li>深圳航空 ZH8105 | 波音737</li>
+                        <li>06:45 深圳宝安机场T3 → 10:55 海拉尔机场T1</li>
+                        <li>航程：4小时10分钟</li>
+                    </ul>
+                </div>
+                <div class="day-section">
+                    <h4><i class="fas fa-hotel"></i> 住宿安排</h4>
+                    <ul>
+                        <li>呼伦贝尔艾瑞文华酒店（5钻 | 4.8分）</li>
+                        <li>地址：胜利街道胜利大街23号</li>
+                        <li>房型：艾理景观双床房 | 含双早</li>
+                    </ul>
+                </div>
+                <div class="day-section">
+                    <h4><i class="fas fa-map-marked"></i> 推荐景点</h4>
+                    <ul>
+                        <li>成吉思汗广场（40分钟）</li>
+                        <li>呼伦贝尔历史博物馆（1-1.5小时）</li>
+                        <li>世界反法西斯纪念园（1.5小时）</li>
+                        <li>海拉尔国家森林公园（1.5小时）</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 2 -->
+        <div class="day-card fade-in">
+            <div class="day-header">
+                <div class="day-number">D2</div>
+                <div class="day-title">
+                    <h3>草原湿地之旅</h3>
+                    <div class="day-route">海拉尔 → 额尔古纳 → 根河 | 260KM 约4小时</div>
+                </div>
+            </div>
+            <div class="day-content">
+                <div class="day-section">
+                    <h4><i class="fas fa-eye"></i> 景点游览</h4>
+                    <ul>
+                        <li>呼伦贝尔大草原（免费 | 4.8分）</li>
+                        <li>莫尔格勒河景区（¥48/人 | 天下第一曲水）</li>
+                        <li>额尔古纳国家湿地公园（¥90/人）</li>
+                    </ul>
+                </div>
+                <div class="day-section">
+                    <h4><i class="fas fa-motorcycle"></i> 特色体验</h4>
+                    <ul>
+                        <li>ATV越野（额尔古纳）</li>
+                        <li>专业护具+保险+教练指导</li>
+                    </ul>
+                </div>
+                <div class="day-section">
+                    <h4><i class="fas fa-bed"></i> 住宿</h4>
+                    <ul>
+                        <li>根河西乌乞亚撮罗子营地（4钻）</li>
+                        <li>地址：敖鲁古雅乡艺术中心北侧500米</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 3 -->
+        <div class="day-card fade-in">
+            <div class="day-header">
+                <div class="day-number">D3</div>
+                <div class="day-title">
+                    <h3>森林边境风情</h3>
+                    <div class="day-route">根河 → 莫尔道嘎 → 室韦 | 210KM 约3小时</div>
+                </div>
+            </div>
+            <div class="day-content">
+                <div class="day-section">
+                    <h4><i class="fas fa-tree"></i> 景点游览</h4>
+                    <ul>
+                        <li>莫尔道嘎国家森林公园（¥100/人）</li>
+                        <li>森林小火车（已含 | 9.5公里）</li>
+                        <li>室韦小镇（免费 | 俄罗斯民族乡）</li>
+                        <li>室韦临江界河游船（¥75/人）</li>
+                        <li>奥洛契庄园（¥138/人）</li>
+                    </ul>
+                </div>
+                <div class="day-section">
+                    <h4><i class="fas fa-home"></i> 住宿</h4>
+                    <ul>
+                        <li>额尔古纳戈特酒店-室韦店（3钻）</li>
+                        <li>地址：文化街露逸超市东南50米</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 4 -->
+        <div class="day-card fade-in">
+            <div class="day-header">
+                <div class="day-number">D4</div>
+                <div class="day-title">
+                    <h3>边防公路穿越</h3>
+                    <div class="day-route">室韦 → 边防公路 → 黑山头 | 170KM 约2小时</div>
+                </div>
+            </div>
+            <div class="day-content">
+                <div class="day-section">
+                    <h4><i class="fas fa-road"></i> 景点游览</h4>
+                    <ul>
+                        <li>边防公路（免费 | 中国最美道路）</li>
+                        <li>乌兰山景区（¥65/人 | 天然太极图）</li>
+                    </ul>
+                </div>
+                <div class="day-section">
+                    <h4><i class="fas fa-horse"></i> 特色体验</h4>
+                    <ul>
+                        <li>穿越骑马体验（约1小时）</li>
+                        <li>访牧户民俗体验（奶茶、奶果子、蒙古袍）</li>
+                        <li>篝火晚会（21:00-22:00）</li>
+                    </ul>
+                </div>
+                <div class="day-section">
+                    <h4><i class="fas fa-campground"></i> 住宿</h4>
+                    <ul>
+                        <li>弘吉刺部蒙古大营（3钻）</li>
+                        <li>地址：301省道附近（蒙古包体验）</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 5 -->
+        <div class="day-card fade-in">
+            <div class="day-header">
+                <div class="day-number">D5</div>
+                <div class="day-title">
+                    <h3>草原娱乐+满洲里</h3>
+                    <div class="day-route">黑山头 → 满洲里 | 200KM 约3小时</div>
+                </div>
+            </div>
+            <div class="day-content">
+                <div class="day-section">
+                    <h4><i class="fas fa-ticket-alt"></i> 景点游览</h4>
+                    <ul>
+                        <li>草原在这里景区（¥100/人）</li>
+                        <li>草原观光小火车+千米滑草</li>
+                        <li>满洲里国门（外观 | 免费）</li>
+                        <li>套娃广场（外观 | 免费）</li>
+                    </ul>
+                </div>
+                <div class="day-section">
+                    <h4><i class="fas fa-hotel"></i> 住宿</h4>
+                    <ul>
+                        <li>N酒店-满洲里套娃广场万达店（4钻）</li>
+                        <li>地址：华埠大街万达广场30号</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 6 -->
+        <div class="day-card fade-in">
+            <div class="day-header">
+                <div class="day-number">D6</div>
+                <div class="day-title">
+                    <h3>呼伦湖+巴尔虎部落</h3>
+                    <div class="day-route">满洲里 → 呼伦湖 → 海拉尔 | 220KM 约3小时</div>
+                </div>
+            </div>
+            <div class="day-content">
+                <div class="day-section">
+                    <h4><i class="fas fa-water"></i> 景点游览</h4>
+                    <ul>
+                        <li>呼伦湖（¥48/人 | 内蒙古第一大湖）</li>
+                        <li>巴尔虎蒙古部落（¥198/人）</li>
+                    </ul>
+                </div>
+                <div class="day-section">
+                    <h4><i class="fas fa-theater-masks"></i> 特色表演</h4>
+                    <ul>
+                        <li>《马之舞》大型马术表演（已含）</li>
+                        <li>百骑马匹+专业团队</li>
+                    </ul>
+                </div>
+                <div class="day-section">
+                    <h4><i class="fas fa-hotel"></i> 住宿</h4>
+                    <ul>
+                        <li>呼伦贝尔艾瑞文华酒店（5钻）</li>
+                        <li>返回海拉尔市区</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day 7 -->
+        <div class="day-card fade-in">
+            <div class="day-header">
+                <div class="day-number">D7</div>
+                <div class="day-title">
+                    <h3>温馨返程</h3>
+                    <div class="day-route">海拉尔 ✈️ 深圳 | 赠送24小时免费送机</div>
+                </div>
+            </div>
+            <div class="day-content">
+                <div class="day-section">
+                    <h4><i class="fas fa-plane-departure"></i> 返程航班</h4>
+                    <ul>
+                        <li>深圳航空 ZH8106 | 波音737</li>
+                        <li>11:45 海拉尔机场T1 → 16:30 深圳宝安机场T3</li>
+                        <li>建议提前2小时抵达机场</li>
+                    </ul>
+                </div>
+                <div class="day-section">
+                    <h4><i class="fas fa-heart"></i> 临别赠语</h4>
+                    <p>这段旅程就像一场绚丽的梦，我们一起看过的风景、分享过的欢笑，都成了彼此珍贵的回忆。感谢相遇，期待下一次还能与大家共赴新的远方！</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Flights & Hotels Section -->
+    <section id="flights" class="section">
+        <h2 class="section-title">机票与住宿</h2>
+        <p class="section-subtitle">精心安排的交通与住宿，确保旅途舒适</p>
+
+        <div class="info-grid">
+            <!-- Flight Info -->
+            <div class="info-card flight">
+                <h3><i class="fas fa-plane"></i> 往返机票</h3>
+                <div class="info-item">
+                    <span class="info-label">去程航班</span>
+                    <span class="info-value">ZH8105</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">去程时间</span>
+                    <span class="info-value">06/20 06:45-10:55</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">返程航班</span>
+                    <span class="info-value">ZH8106</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">返程时间</span>
+                    <span class="info-value">06/26 11:45-16:30</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">航空公司</span>
+                    <span class="info-value">深圳航空</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">行李额</span>
+                    <span class="info-value">手提5KG+托运20KG</span>
+                </div>
+            </div>
+
+            <!-- Hotel Info -->
+            <div class="info-card">
+                <h3><i class="fas fa-hotel"></i> 住宿安排</h3>
+                <div class="info-item">
+                    <span class="info-label">D1/D6</span>
+                    <span class="info-value">艾瑞文华酒店（5钻）×2晚</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">D2</span>
+                    <span class="info-value">西乌乞亚撮罗子营地（4钻）</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">D3</span>
+                    <span class="info-value">戈特酒店-室韦店（3钻）</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">D4</span>
+                    <span class="info-value">弘吉刺部蒙古大营（3钻）</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">D5</span>
+                    <span class="info-value">N酒店-满洲里（4钻）</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price Section -->
+    <section id="price" class="price-section">
+        <h2 class="section-title">费用明细</h2>
+        <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">透明 pricing，无隐形消费</p>
+
+        <div class="price-grid">
+            <div class="price-item">
+                <i class="fas fa-plane"></i>
+                <div class="amount">¥16,920</div>
+                <div class="label">往返机票（4人）</div>
+            </div>
+            <div class="price-item">
+                <i class="fas fa-hotel"></i>
+                <div class="amount">¥7,232</div>
+                <div class="label">住宿费用（6晚）</div>
+            </div>
+            <div class="price-item">
+                <i class="fas fa-car"></i>
+                <div class="amount">¥3,800</div>
+                <div class="label">包车服务（6天）</div>
+            </div>
+            <div class="price-item">
+                <i class="fas fa-ticket-alt"></i>
+                <div class="amount">¥3,768</div>
+                <div class="label">景点门票</div>
+            </div>
+            <div class="price-item">
+                <i class="fas fa-horse-head"></i>
+                <div class="amount">¥2,904</div>
+                <div class="label">特色体验活动</div>
+            </div>
+            <div class="price-item">
+                <i class="fas fa-shield-alt"></i>
+                <div class="amount">¥476</div>
+                <div class="label">保险+服务费</div>
+            </div>
+        </div>
+
+        <div class="total-price">
+            <div class="label">行程总价（4人合计，含税）</div>
+            <div class="amount">¥35,100</div>
+        </div>
+    </section>
+
+    <!-- 🌟 新增：醒目的避坑指南導流橫幅 🌟 -->
+    <div class="guide-cta-banner fade-in">
+        <h2><i class="fas fa-exclamation-triangle"></i> 出发前必读：终极避坑与完美体验指南</h2>
+        <p>数百次实地带团经验总结，避开99%的雷区，让这趟3.5万的旅程完美无瑕！包含行李打包铁律、行程防坑指南与应急处理方案。</p>
+        <a href="guide.html" target="_blank" class="guide-cta-btn">
+            <i class="fas fa-external-link-alt"></i> 立即查看避坑指南
+        </a>
+    </div>
+
+    <!-- Tips Section -->
+    <section id="tips" class="section">
+        <h2 class="section-title">出行提示</h2>
+        <p class="section-subtitle">温馨提示，让您的旅程更加完美</p>
+
+        <div class="tips-container">
+            <div class="tip-card">
+                <h3><i class="fas fa-id-card"></i> 证件准备</h3>
+                <ul>
+                    <li>身份证（成人必带）</li>
+                    <li>户口本+出生证明（儿童）</li>
+                    <li>学生证（享受门票优惠）</li>
+                    <li>边境地区随时查验身份证</li>
+                </ul>
+            </div>
+
+            <div class="tip-card">
+                <h3><i class="fas fa-tshirt"></i> 衣物装备</h3>
+                <ul>
+                    <li>防风外套/冲锋衣（早晚温差大）</li>
+                    <li>长袖速干衣+长裤（防蚊虫）</li>
+                    <li>遮阳帽+墨镜+防晒霜</li>
+                    <li>舒适运动鞋/徒步鞋</li>
+                    <li>鲜艳披肩（拍照道具）</li>
+                </ul>
+            </div>
+
+            <div class="tip-card">
+                <h3><i class="fas fa-pills"></i> 药品准备</h3>
+                <ul>
+                    <li>肠胃药（饮食以肉类为主）</li>
+                    <li>感冒药+退烧药</li>
+                    <li>驱蚊液+止痒膏</li>
+                    <li>晕车贴（车程较长）</li>
+                    <li>创可贴+碘伏棉签</li>
+                </ul>
+            </div>
+
+            <div class="tip-card">
+                <h3><i class="fas fa-utensils"></i> 饮食注意</h3>
+                <ul>
+                    <li>草原餐饮以牛羊肉为主</li>
+                    <li>吃完羊肉勿立即喝冷水</li>
+                    <li>当地水质偏盐碱，建议喝矿泉水</li>
+                    <li>可备健胃消食片</li>
+                </ul>
+            </div>
+
+            <div class="tip-card">
+                <h3><i class="fas fa-exclamation-triangle"></i> 安全提示</h3>
+                <ul>
+                    <li>骑马时勿携带贵重物品</li>
+                    <li>边境地区禁止无人机航拍</li>
+                    <li>尊重少数民族习俗</li>
+                    <li>草原活动注意安全</li>
+                    <li>勿随意进入未开发区域</li>
+                </ul>
+            </div>
+
+            <div class="tip-card">
+                <h3><i class="fas fa-mobile-alt"></i> 其他提示</h3>
+                <ul>
+                    <li>部分路段无信号，下载离线地图</li>
+                    <li>准备湿厕纸+免洗洗手液</li>
+                    <li>蒙古包洗漱用品简陋，建议自备</li>
+                    <li>准备少量现金（应急使用）</li>
+                    <li>大容量充电宝（无信号耗电快）</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-feather-alt"></i> 呼伦贝尔草原鸿雁旅行社
+            </div>
+            <div class="footer-info">
+                <p>定制师：鲁颖（草原鸿雁）</p>
+                <p>携程定制平台认证服务商</p>
+                <p>16年行业沉淀 · 数万客人见证品质</p>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 追云牧羊·呼伦7日慢旅行 | 本行程单仅供参考，最终安排以出团通知书为准</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Scroll Animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add shadow to nav on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.nav-sticky');
+            if (window.scrollY > 100) {
+                nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                nav.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
